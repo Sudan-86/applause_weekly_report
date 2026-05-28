@@ -4,16 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Applause Entertainment — Weekly Performance Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
 <style>
 :root {
   --y: #FAE80A;
   --b: #090909;
   --w: #FFFFFF;
-  --g1: #f7f7f7;
-  --g2: #eeeeee;
-  --g3: #e0e0e0;
-  --gt: #888888;
-  --font: 'American Typewriter', 'Courier New', Courier, monospace;
+  --g1: #f7f7f5;
+  --g2: #efefed;
+  --g3: #e2e2e0;
+  --gt: #909090;
+  --font: 'DM Sans', sans-serif;
+  --px: 3.5rem;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -22,13 +26,13 @@ body {
   color: var(--b);
   font-family: var(--font);
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 /* ─── HEADER ─── */
 .hdr {
-  padding: 3.5rem 5rem 2.5rem;
+  padding: 2.25rem var(--px) 2rem;
   background: var(--y);
   display: flex;
   justify-content: space-between;
@@ -36,43 +40,47 @@ body {
   gap: 2rem;
 }
 .hdr-logo {
-  font-size: 10px;
-  letter-spacing: .28em;
-  text-transform: uppercase;
-  color: var(--b);
-  opacity: .55;
-  margin-bottom: .6rem;
-}
-.hdr-logo span { margin: 0 .4em; }
-.hdr h1 {
-  font-size: 2.6rem;
-  font-weight: normal;
-  line-height: 1.15;
-  color: var(--b);
-}
-.hdr-meta { text-align: right; min-width: 200px; }
-.hdr-meta .tag {
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--b);
-  opacity: .5;
-  margin-bottom: .3rem;
+  color: rgba(9,9,9,.5);
+  margin-bottom: .5rem;
 }
-.hdr-meta .date { font-size: 13px; color: var(--b); }
+.hdr h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--b);
+  letter-spacing: -.01em;
+}
+.hdr-meta { text-align: right; }
+.hdr-meta .tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(9,9,9,.45);
+  margin-bottom: .2rem;
+}
+.hdr-meta .date {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--b);
+}
 
 /* ─── LAYOUT ─── */
-.wrap { padding: 0 5rem; }
+.wrap { padding: 0 var(--px); }
 
 /* ─── SECTION LABEL ─── */
 .slabel {
   font-size: 10px;
-  letter-spacing: .3em;
+  font-weight: 500;
+  letter-spacing: .22em;
   text-transform: uppercase;
-  color: var(--b);
-  opacity: .45;
-  padding-top: 3.5rem;
-  padding-bottom: 1.75rem;
+  color: rgba(9,9,9,.36);
+  padding-top: 2.25rem;
+  padding-bottom: 1.25rem;
   border-top: 1px solid var(--g3);
 }
 
@@ -82,24 +90,27 @@ body {
   grid-template-columns: repeat(5, 1fr);
   gap: 1px;
   background: var(--g3);
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 .mc {
   background: var(--w);
-  padding: 2rem 1.75rem;
+  padding: 1.35rem 1.5rem;
 }
 .mc-label {
   font-size: 10px;
-  letter-spacing: .15em;
+  font-weight: 500;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--gt);
-  margin-bottom: .75rem;
+  margin-bottom: .5rem;
 }
 .mc-val {
-  font-size: 2.2rem;
+  font-size: 1.9rem;
+  font-weight: 600;
   line-height: 1;
   color: var(--b);
-  margin-bottom: .5rem;
+  letter-spacing: -.02em;
+  margin-bottom: .35rem;
 }
 .mc-chg { font-size: 12px; }
 .up { color: #1a8c4e; }
@@ -109,12 +120,14 @@ body {
 /* ─── TAKEAWAY ─── */
 .takeaway {
   border-left: 3px solid var(--b);
-  padding: .1rem 0 .1rem 1.75rem;
-  max-width: 800px;
-  font-size: 15px;
+  padding: .1rem 0 .1rem 1.25rem;
+  max-width: 740px;
+  font-size: 14px;
+  font-weight: 300;
+  font-style: italic;
   line-height: 1.75;
-  color: rgba(9,9,9,.7);
-  margin-bottom: 3.5rem;
+  color: rgba(9,9,9,.62);
+  margin-bottom: 2.25rem;
 }
 
 /* ─── CHARTS ─── */
@@ -123,49 +136,47 @@ body {
   grid-template-columns: 1.6fr 1fr;
   gap: 1px;
   background: var(--g3);
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
 }
-.chart-cell {
-  background: var(--w);
-  padding: 1.75rem;
-}
+.chart-cell { background: var(--w); padding: 1.5rem; }
 .chart-cell-title {
   font-size: 10px;
-  letter-spacing: .2em;
+  font-weight: 500;
+  letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--gt);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 }
-.chart-wrap { position: relative; width: 100%; height: 220px; }
+.chart-wrap { position: relative; width: 100%; height: 200px; }
 
 /* ─── PLATFORM TABLE ─── */
 .pt {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
   table-layout: fixed;
 }
 .pt th {
   font-size: 10px;
-  letter-spacing: .15em;
+  font-weight: 500;
+  letter-spacing: .13em;
   text-transform: uppercase;
   color: var(--gt);
-  font-weight: normal;
   text-align: left;
-  padding: .6rem 1rem;
+  padding: .55rem .85rem;
   border-bottom: 1px solid var(--g3);
 }
 .pt td {
-  padding: 1.25rem 1rem;
+  padding: 1.1rem .85rem;
   border-bottom: 1px solid var(--g3);
   vertical-align: top;
   font-size: 13px;
 }
 .pt tr:last-child td { border-bottom: none; }
 .pt tr:hover td { background: var(--g1); }
-.pname { font-size: 14px; color: var(--b); margin-bottom: 3px; }
+.pname { font-size: 14px; font-weight: 600; color: var(--b); margin-bottom: 2px; }
 .pfol { font-size: 11px; color: var(--gt); }
-.ins { font-size: 12px; color: rgba(9,9,9,.48); line-height: 1.5; }
+.ins { font-size: 12px; color: rgba(9,9,9,.42); line-height: 1.5; }
 
 /* ─── COMPETITOR GRID ─── */
 .cgrid {
@@ -173,86 +184,80 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: var(--g3);
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.25rem;
 }
-.cc {
-  background: var(--w);
-  padding: 2rem;
-}
-.cc.hi {
-  background: var(--y);
-}
+.cc { background: var(--w); padding: 1.5rem; }
+.cc.hi { background: var(--y); }
 .cc-name {
   font-size: 10px;
-  letter-spacing: .15em;
+  font-weight: 500;
+  letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--b);
-  opacity: .55;
-  margin-bottom: 1.5rem;
+  color: rgba(9,9,9,.42);
+  margin-bottom: 1.1rem;
 }
-.cc.hi .cc-name { opacity: 1; }
+.cc.hi .cc-name { color: rgba(9,9,9,.65); }
 .cc-row {
   display: flex;
   justify-content: space-between;
-  margin-bottom: .65rem;
-  font-size: 12px;
+  align-items: baseline;
+  margin-bottom: .55rem;
+  font-size: 13px;
 }
 .cc-key { color: var(--gt); }
-.cc.hi .cc-key { color: rgba(9,9,9,.55); }
-.cc-val { color: var(--b); }
-.cc-er { font-size: 14px; font-weight: normal; }
+.cc.hi .cc-key { color: rgba(9,9,9,.48); }
+.cc-val { font-weight: 600; color: var(--b); }
+.cc-er { font-size: 15px; }
 .cc-ins {
   font-size: 12px;
-  color: rgba(9,9,9,.5);
+  color: rgba(9,9,9,.45);
   line-height: 1.55;
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
   border-top: 1px solid rgba(9,9,9,.1);
 }
-.cc.hi .cc-ins { color: rgba(9,9,9,.6); border-top-color: rgba(9,9,9,.15); }
+.cc.hi .cc-ins { color: rgba(9,9,9,.55); border-top-color: rgba(9,9,9,.13); }
 
 /* ─── FOCUS GRID ─── */
 .fgrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-  margin-bottom: 3.5rem;
+  gap: 2rem;
+  margin-bottom: 2.25rem;
 }
-.fi { padding-top: 1.5rem; border-top: 2px solid var(--b); }
+.fi { padding-top: 1.1rem; border-top: 2px solid var(--b); }
 .fi-num {
-  font-size: 3.5rem;
+  font-size: 2.4rem;
+  font-weight: 600;
   line-height: 1;
   color: var(--b);
-  opacity: .1;
-  margin-bottom: 1rem;
+  opacity: .08;
+  margin-bottom: .65rem;
+  letter-spacing: -.03em;
 }
-.fi-title {
-  font-size: 14px;
-  color: var(--b);
-  margin-bottom: .75rem;
-  line-height: 1.4;
-}
-.fi-desc { font-size: 12px; color: rgba(9,9,9,.5); line-height: 1.6; }
+.fi-title { font-size: 14px; font-weight: 600; color: var(--b); margin-bottom: .55rem; line-height: 1.35; }
+.fi-desc { font-size: 13px; color: rgba(9,9,9,.48); line-height: 1.6; }
 
 /* ─── COMPETITOR SPOTLIGHT ─── */
 .spotlight {
   background: var(--g1);
   border-left: 3px solid var(--b);
-  padding: 2rem 2.25rem;
-  margin-bottom: 3.5rem;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2.25rem;
 }
 .sp-brand {
   font-size: 10px;
-  letter-spacing: .2em;
+  font-weight: 500;
+  letter-spacing: .18em;
   text-transform: uppercase;
-  color: var(--b);
-  opacity: .45;
-  margin-bottom: 1rem;
+  color: rgba(9,9,9,.38);
+  margin-bottom: .75rem;
 }
 .sp-text {
-  font-size: 13px;
-  line-height: 1.75;
-  color: rgba(9,9,9,.7);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(9,9,9,.66);
   max-width: 760px;
 }
 
@@ -260,20 +265,20 @@ body {
 .tt {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
 }
 .tt th {
   font-size: 10px;
-  letter-spacing: .15em;
+  font-weight: 500;
+  letter-spacing: .13em;
   text-transform: uppercase;
   color: var(--gt);
-  font-weight: normal;
   text-align: left;
-  padding: .6rem 1rem;
+  padding: .55rem .85rem;
   border-bottom: 1px solid var(--g3);
 }
 .tt td {
-  padding: 1.25rem 1rem;
+  padding: 1.1rem .85rem;
   border-bottom: 1px solid var(--g3);
   font-size: 13px;
   vertical-align: top;
@@ -282,7 +287,7 @@ body {
 .tt tr:last-child td { border-bottom: none; }
 .tt tr:hover td { background: var(--g1); }
 .tt .trend { color: var(--b); }
-.tt .adapt { color: rgba(9,9,9,.5); }
+.tt .adapt { color: rgba(9,9,9,.45); }
 
 /* ─── IDEAS GRID ─── */
 .igrid {
@@ -290,103 +295,93 @@ body {
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   background: var(--g3);
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
 }
-.ic { background: var(--w); padding: 1.75rem; }
+.ic { background: var(--w); padding: 1.35rem 1.5rem; }
 .ic-fmt {
   font-size: 10px;
-  letter-spacing: .15em;
+  font-weight: 500;
+  letter-spacing: .13em;
   text-transform: uppercase;
   color: var(--gt);
-  margin-bottom: .75rem;
+  margin-bottom: .6rem;
 }
-.ic-hook {
-  font-size: 13px;
-  color: var(--b);
-  line-height: 1.5;
-  margin-bottom: .5rem;
-}
+.ic-hook { font-size: 13px; font-weight: 500; color: var(--b); line-height: 1.45; margin-bottom: .45rem; }
 .ic-ip { font-size: 11px; color: var(--gt); }
 
 /* ─── CREATIVE FOCUS ─── */
-.cfl { list-style: none; margin-bottom: 3.5rem; }
+.cfl { list-style: none; margin-bottom: 2.25rem; }
 .cfl li {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 1.25rem 0;
+  gap: .9rem;
+  padding: 1rem 0;
   border-bottom: 1px solid var(--g3);
-  font-size: 13px;
-  color: rgba(9,9,9,.7);
+  font-size: 14px;
+  color: rgba(9,9,9,.65);
   line-height: 1.55;
 }
 .cfl li:last-child { border-bottom: none; }
-.cfl li::before {
-  content: '→';
-  color: var(--b);
-  flex-shrink: 0;
-  margin-top: .05rem;
-}
+.cfl li::before { content: '→'; color: var(--b); flex-shrink: 0; }
 
 /* ─── DASHBOARD ─── */
 .db-wrap {
   width: 100%;
-  height: 620px;
+  height: 600px;
   border: 1px solid var(--g3);
   overflow: hidden;
-  margin-bottom: 1rem;
+  margin-bottom: .85rem;
 }
 .db-wrap iframe { width: 100%; height: 100%; border: none; }
 .db-link {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  gap: .45rem;
   font-size: 11px;
-  letter-spacing: .15em;
+  font-weight: 500;
+  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--b);
   text-decoration: none;
-  padding: .75rem 1.25rem;
-  border: 1px solid var(--b);
-  margin-bottom: 3.5rem;
-  transition: background .15s, color .15s;
+  padding: .7rem 1.25rem;
+  border: 1.5px solid var(--b);
+  margin-bottom: 2.25rem;
+  transition: background .15s, border-color .15s;
 }
 .db-link:hover { background: var(--y); border-color: var(--y); }
 
 /* ─── FOOTER ─── */
 .ftr {
   border-top: 1px solid var(--g3);
-  padding: 2rem 5rem;
+  padding: 1.5rem var(--px);
   display: flex;
   justify-content: space-between;
   align-items: center;
   background: var(--g1);
 }
-.ftr-brand {
-  font-size: 10px;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  color: var(--b);
-}
+.ftr-brand { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--b); }
 .ftr-note { font-size: 11px; color: var(--gt); }
 
 /* ─── RESPONSIVE ─── */
-@media (max-width: 960px) {
-  .hdr, .wrap, .ftr { padding-left: 2rem; padding-right: 2rem; }
-  .hdr { flex-direction: column; align-items: flex-start; }
-  .hdr-meta { text-align: left; }
-  .hdr h1 { font-size: 1.9rem; }
-  .metrics { grid-template-columns: repeat(2, 1fr); }
-  .cgrid { grid-template-columns: 1fr; }
-  .fgrid { grid-template-columns: 1fr; }
-  .igrid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1024px) {
+  :root { --px: 2.25rem; }
+  .metrics { grid-template-columns: repeat(3, 1fr); }
   .chart-row { grid-template-columns: 1fr; }
 }
-@media (max-width: 580px) {
+@media (max-width: 768px) {
+  :root { --px: 1.25rem; }
+  .hdr { flex-direction: column; align-items: flex-start; }
+  .hdr-meta { text-align: left; }
+  .hdr h1 { font-size: 1.6rem; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .cgrid { grid-template-columns: 1fr; }
+  .fgrid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .igrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 500px) {
   .metrics { grid-template-columns: 1fr; }
   .igrid { grid-template-columns: 1fr; }
-  .mc-val { font-size: 1.8rem; }
-  .pt th:nth-child(n+3), .pt td:nth-child(n+3) { display: none; }
+  .pt th:nth-child(n+4), .pt td:nth-child(n+4) { display: none; }
 }
 </style>
 </head>
@@ -394,13 +389,13 @@ body {
 
 <header class="hdr">
   <div>
-    <div class="hdr-logo">ting analytics <span>×</span> Applause Entertainment</div>
-    <h1>Weekly Performance<br>Report</h1>
+    <div class="hdr-logo">ting analytics × Applause Entertainment</div>
+    <h1>Weekly Performance Report</h1>
   </div>
   <div class="hdr-meta">
     <div class="tag">Reporting Period</div>
     <div class="date">May 18 – May 24, 2025</div>
-    <div class="tag" style="margin-top:1rem;">Total Posts This Week</div>
+    <div class="tag" style="margin-top:.85rem;">Total Posts</div>
     <div class="date">156</div>
   </div>
 </header>
@@ -453,7 +448,7 @@ body {
     <div class="chart-cell">
       <div class="chart-cell-title">Engagement Rate — Competitor Benchmarking</div>
       <div class="chart-wrap">
-        <canvas id="engChart" role="img" aria-label="Horizontal bar chart — Dharma 6.13%, Applause 5.32%, YRF 2.68%">Engagement rates: Applause 5.32%, Dharma Productions 6.13%, YRF 2.68%.</canvas>
+        <canvas id="engChart" role="img" aria-label="Horizontal bar — Dharma 6.13%, Applause 5.32%, YRF 2.68%">Engagement rates: Applause 5.32%, Dharma 6.13%, YRF 2.68%.</canvas>
       </div>
     </div>
   </div>
@@ -462,77 +457,44 @@ body {
 
   <table class="pt">
     <colgroup>
-      <col style="width:16%">
-      <col style="width:18%">
-      <col style="width:16%">
-      <col style="width:16%">
-      <col style="width:7%">
-      <col style="width:27%">
+      <col style="width:16%"><col style="width:17%"><col style="width:14%">
+      <col style="width:14%"><col style="width:6%"><col style="width:33%">
     </colgroup>
     <thead>
       <tr>
-        <th>Platform</th>
-        <th>Impressions / Watch Time</th>
-        <th>Engagements</th>
-        <th>Video Views</th>
-        <th>Posts</th>
-        <th>Key Insight</th>
+        <th>Platform</th><th>Impressions / Watch</th><th>Engagements</th>
+        <th>Video Views</th><th>Posts</th><th>Key Insight</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>
-          <div class="pname">Facebook</div>
-          <div class="pfol">554.46K followers ↔</div>
-        </td>
-        <td class="up">4.45M ↑ 71%</td>
-        <td class="up">41.23K ↑ 109%</td>
-        <td class="up">1.02M ↑ 13%</td>
-        <td>28</td>
+        <td><div class="pname">Facebook</div><div class="pfol">554.46K ↔</div></td>
+        <td class="up">4.45M ↑ 71%</td><td class="up">41.23K ↑ 109%</td>
+        <td class="up">1.02M ↑ 13%</td><td>28</td>
         <td><div class="ins">Strong reach recovery with improved audience interaction across reels</div></td>
       </tr>
       <tr>
-        <td>
-          <div class="pname">Instagram</div>
-          <div class="pfol">228.67K followers ↑ 1%</div>
-        </td>
-        <td class="up">7.49M ↑ 79%</td>
-        <td class="up">313.41K ↑ 93%</td>
-        <td class="up">2.26M ↑ 45%</td>
-        <td>100</td>
-        <td><div class="ins">Primary growth driver this week with strong reel performance and engagement lift</div></td>
+        <td><div class="pname">Instagram</div><div class="pfol">228.67K ↑ 1%</div></td>
+        <td class="up">7.49M ↑ 79%</td><td class="up">313.41K ↑ 93%</td>
+        <td class="up">2.26M ↑ 45%</td><td>100</td>
+        <td><div class="ins">Primary growth driver — strong reel performance and engagement lift</div></td>
       </tr>
       <tr>
-        <td>
-          <div class="pname">YouTube</div>
-          <div class="pfol">2.52K subscribers ↓</div>
-        </td>
-        <td class="nt">987 days watch ↓ 4%</td>
-        <td class="up">19.06K ↑ 53%</td>
-        <td class="up">28.49M ↑ 1452%</td>
-        <td>10</td>
+        <td><div class="pname">YouTube</div><div class="pfol">2.52K ↓</div></td>
+        <td class="nt">987 days watch ↓ 4%</td><td class="up">19.06K ↑ 53%</td>
+        <td class="up">28.49M ↑ 1452%</td><td>10</td>
         <td><div class="ins">Massive view spike — strong Shorts / content discovery momentum</div></td>
       </tr>
       <tr>
-        <td>
-          <div class="pname">Twitter (X)</div>
-          <div class="pfol">8.21K followers ↔</div>
-        </td>
-        <td class="nt">6.72K impressions</td>
-        <td class="nt">67</td>
-        <td class="nt">—</td>
-        <td>16</td>
-        <td><div class="ins">High frequency, limited platform impact</div></td>
+        <td><div class="pname">Twitter (X)</div><div class="pfol">8.21K ↔</div></td>
+        <td class="nt">6.72K impressions</td><td class="nt">67</td>
+        <td class="nt">—</td><td>16</td>
+        <td><div class="ins">High posting frequency, limited platform impact</div></td>
       </tr>
       <tr>
-        <td>
-          <div class="pname">LinkedIn</div>
-          <div class="pfol">39.82K followers ↔</div>
-        </td>
-        <td class="up">6.91K ↑ 29%</td>
-        <td class="up">142 ↑ 106%</td>
-        <td class="nt">—</td>
-        <td>2</td>
+        <td><div class="pname">LinkedIn</div><div class="pfol">39.82K ↔</div></td>
+        <td class="up">6.91K ↑ 29%</td><td class="up">142 ↑ 106%</td>
+        <td class="nt">—</td><td>2</td>
         <td><div class="ins">Low volume but improved engagement efficiency</div></td>
       </tr>
     </tbody>
@@ -576,17 +538,17 @@ body {
     <div class="fi">
       <div class="fi-num">01</div>
       <div class="fi-title">Double Down on Character-Led Reels</div>
-      <div class="fi-desc">Rinku Paaji, Sohrab Handa, and emotionally strong characters continue driving the highest engagement. Lean further into personality-driven edits over plot-heavy storytelling.</div>
+      <div class="fi-desc">Rinku Paaji, Sohrab Handa, and emotionally strong characters continue driving the highest engagement. Lean into personality-driven edits over plot-heavy storytelling.</div>
     </div>
     <div class="fi">
       <div class="fi-num">02</div>
       <div class="fi-title">Prioritise Short-Form Momentum</div>
-      <div class="fi-desc">Instagram Reels and YouTube Shorts are currently the biggest growth drivers. Focus on fast-cut, high-retention edits with strong first-frame hooks.</div>
+      <div class="fi-desc">Instagram Reels and YouTube Shorts are the biggest growth drivers. Focus on fast-cut, high-retention edits with strong first-frame hooks.</div>
     </div>
     <div class="fi">
       <div class="fi-num">03</div>
       <div class="fi-title">Convert Reach into Community Interaction</div>
-      <div class="fi-desc">Views are scaling rapidly, but comment participation can improve. Add stronger prompts, fan questions, POV hooks, and debate-led captions.</div>
+      <div class="fi-desc">Views are scaling rapidly but comment participation can improve. Add stronger prompts, fan questions, POV hooks, and debate-led captions.</div>
     </div>
   </div>
 
@@ -601,10 +563,7 @@ body {
 
   <table class="tt">
     <thead>
-      <tr>
-        <th style="width:45%">Trend</th>
-        <th>Applause Adaptation</th>
-      </tr>
+      <tr><th style="width:44%">Trend</th><th>Applause Adaptation</th></tr>
     </thead>
     <tbody>
       <tr>
@@ -656,7 +615,7 @@ body {
     </div>
     <div class="ic" style="background:var(--g1);">
       <div class="ic-fmt">Next Week Priority</div>
-      <div class="ic-hook" style="color:rgba(9,9,9,.38)">Pick 3 of the above and brief the team by Monday EOD</div>
+      <div class="ic-hook" style="color:rgba(9,9,9,.28)">Pick 3 of the above and brief the team by Monday EOD</div>
       <div class="ic-ip">—</div>
     </div>
   </div>
@@ -676,9 +635,7 @@ body {
   <div class="db-wrap">
     <iframe src="https://app.falcon.io/public/#/shareables/bc91ebe1-11ed-4afa-aa44-a8c76d448f64?token=affda6a1-9720-430b-995e-d3d7231b1bf1" allowfullscreen title="Applause Entertainment Brandwatch Dashboard"></iframe>
   </div>
-  <a class="db-link" href="https://app.falcon.io/public/#/shareables/bc91ebe1-11ed-4afa-aa44-a8c76d448f64?token=affda6a1-9720-430b-995e-d3d7231b1bf1" target="_blank" rel="noopener">
-    Open full dashboard ↗
-  </a>
+  <a class="db-link" href="https://app.falcon.io/public/#/shareables/bc91ebe1-11ed-4afa-aa44-a8c76d448f64?token=affda6a1-9720-430b-995e-d3d7231b1bf1" target="_blank" rel="noopener">Open full dashboard ↗</a>
 
 </main>
 
@@ -689,46 +646,33 @@ body {
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const font = "'American Typewriter', 'Courier New', monospace";
-const y = '#FAE80A';
 const bk = '#090909';
-const dimBar = 'rgba(9,9,9,0.12)';
-const gridCol = 'rgba(9,9,9,0.07)';
+const dim = 'rgba(9,9,9,0.09)';
+const grid = 'rgba(9,9,9,0.05)';
+const f = "'DM Sans', sans-serif";
 
-Chart.defaults.color = '#888';
-Chart.defaults.borderColor = gridCol;
-Chart.defaults.font.family = font;
+Chart.defaults.color = '#aaa';
+Chart.defaults.borderColor = grid;
+Chart.defaults.font.family = f;
 Chart.defaults.font.size = 11;
 
 new Chart(document.getElementById('reachChart'), {
   type: 'bar',
   data: {
     labels: ['Facebook', 'Instagram', 'Twitter (X)', 'LinkedIn'],
-    datasets: [{
-      label: 'Impressions',
-      data: [4450000, 7490000, 6720, 6910],
-      backgroundColor: [dimBar, bk, dimBar, dimBar],
-      borderWidth: 0,
-      borderRadius: 2
-    }]
+    datasets: [{ data: [4450000, 7490000, 6720, 6910],
+      backgroundColor: [dim, bk, dim, dim], borderWidth: 0, borderRadius: 2 }]
   },
   options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: { label: ctx => {
-        const v = ctx.raw;
-        return ' ' + (v >= 1e6 ? (v/1e6).toFixed(2)+'M' : v >= 1000 ? (v/1000).toFixed(1)+'K' : v);
-      }}
-    }},
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => {
+      const v = c.raw;
+      return ' ' + (v >= 1e6 ? (v/1e6).toFixed(2)+'M' : v >= 1000 ? (v/1000).toFixed(1)+'K' : v);
+    }}}},
     scales: {
-      x: { grid: { display: false }, ticks: { color: '#999' } },
-      y: {
-        grid: { color: gridCol },
-        ticks: { color: '#999',
-          callback: v => v >= 1e6 ? (v/1e6).toFixed(0)+'M' : v >= 1000 ? (v/1000).toFixed(0)+'K' : v
-        }
-      }
+      x: { grid: { display: false }, ticks: { color: '#bbb' } },
+      y: { grid: { color: grid }, ticks: { color: '#bbb',
+        callback: v => v >= 1e6 ? (v/1e6).toFixed(0)+'M' : v >= 1000 ? (v/1000).toFixed(0)+'K' : v }}
     }
   }
 });
@@ -737,28 +681,15 @@ new Chart(document.getElementById('engChart'), {
   type: 'bar',
   data: {
     labels: ['Dharma', 'Applause', 'YRF'],
-    datasets: [{
-      label: 'Engagement Rate %',
-      data: [6.13, 5.32, 2.68],
-      backgroundColor: [dimBar, bk, dimBar],
-      borderWidth: 0,
-      borderRadius: 2
-    }]
+    datasets: [{ data: [6.13, 5.32, 2.68],
+      backgroundColor: [dim, bk, dim], borderWidth: 0, borderRadius: 2 }]
   },
   options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    indexAxis: 'y',
-    plugins: { legend: { display: false }, tooltip: {
-      callbacks: { label: ctx => ' ' + ctx.raw.toFixed(2) + '%' }
-    }},
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + c.raw.toFixed(2) + '%' }}},
     scales: {
-      x: {
-        grid: { color: gridCol },
-        ticks: { color: '#999', callback: v => v + '%' },
-        max: 8
-      },
-      y: { grid: { display: false }, ticks: { color: '#666' } }
+      x: { grid: { color: grid }, ticks: { color: '#bbb', callback: v => v + '%' }, max: 8 },
+      y: { grid: { display: false }, ticks: { color: '#888' } }
     }
   }
 });
